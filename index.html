@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para ti ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Outfit', sans-serif;
+      color: #6e1e2a;
+      background: linear-gradient(155deg, #fff5f6 0%, #ffe3e7 45%, #ffccd3 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      overflow-x: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .icon-btn {
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      color: #8a2836;
+      font-size: 13px;
+      font-family: 'Outfit', sans-serif;
+      padding: 6px 10px;
+      cursor: pointer;
+      opacity: 0.75;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      opacity: 1;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 480px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Portada sin recuadros */
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6.2vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: #781d2b;
+      margin-bottom: 18px;
+    }
+
+    .cover-line {
+      font-size: 1.06rem;
+      line-height: 1.55;
+      color: #8c2a39;
+      margin-bottom: 12px;
+      max-width: 390px;
+    }
+
+    .cover-threat {
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #9e2436;
+      margin-bottom: 16px;
+      max-width: 390px;
+    }
+
+    .cover-love {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 4.5vw, 1.7rem);
+      color: #781d2b;
+      margin-bottom: 10px;
+    }
+
+    .volume-hint {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #a63a49;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+      animation: pulseSoft 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    .primary-btn {
+      background: #d9485b;
+      color: #ffffff;
+      border: none;
+      padding: 14px 40px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(217, 72, 91, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      background: #c73b4e;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Preguntas sin recuadros */
+    .step-label {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #b54857;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: #781d2b;
+      margin-bottom: 26px;
+      line-height: 1.32;
+    }
+
+    .options-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .option-btn {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.42);
+      border: none;
+      color: #781d2b;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 500;
+      padding: 14px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .option-btn:active {
+      transform: scale(0.97);
+    }
+
+    .option-btn.wrong {
+      background: rgba(217, 72, 91, 0.25);
+      color: #961b2d;
+      animation: shake 0.45s ease;
+    }
+
+    .option-btn.correct {
+      background: #d9485b;
+      color: #ffffff;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .feedback-msg {
+      min-height: 32px;
+      margin-top: 20px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #9e2235;
+    }
+
+    /* Final con texto cursivo blanco y video */
+    .final-cursive {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2rem, 6.5vw, 2.8rem);
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(176, 48, 68, 0.35);
+      margin-bottom: 24px;
+      line-height: 1.25;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(110, 30, 42, 0.18);
+      margin-bottom: 18px;
+      background: #2b0c12;
+    }
+
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .fallback-video-link {
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Panel discreto de ajustes */
+    .settings-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(110, 30, 42, 0.35);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .settings-modal.open {
+      display: flex;
+    }
+
+    .settings-content {
+      background: #fff6f7;
+      padding: 24px;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 380px;
+      text-align: left;
+      color: #6e1e2a;
+      box-shadow: 0 18px 40px rgba(110, 30, 42, 0.18);
+    }
+
+    .settings-content h3 {
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .settings-content label {
+      display: block;
+      font-size: 0.88rem;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .settings-content input[type="text"],
+    .settings-content input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #f0c2c9;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .settings-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-controls">
+    <button class="icon-btn" id="musicToggleBtn" type="button">🎵 Música: Activada</button>
+    <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="Ajustes">⚙️</button>
+  </div>
+
+  <!-- PORTADA -->
+  <section class="screen active" id="screen-cover">
+    <h1 class="cover-title">Mi vida, feliz año nuevo</h1>
+    <p class="cover-line">Antes de que veas tu detalle responde estas preguntas</p>
+    <p class="cover-threat">Que te vaya súperrr (si no, te mato)</p>
+    <p class="cover-love">Te amo mucho mi amor</p>
+    <div class="volume-hint">sube el volumen</div>
+    <button class="primary-btn" id="startBtn" type="button">Empezar</button>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section class="screen" id="screen-quiz">
+    <div class="step-label" id="stepLabel">Pregunta 1 de 3</div>
+    <h2 class="question-text" id="questionText"></h2>
+    <div class="options-list" id="optionsList"></div>
+    <div class="feedback-msg" id="feedbackMsg"></div>
+  </section>
+
+  <!-- PANTALLA FINAL -->
+  <section class="screen" id="screen-final">
+    <p class="final-cursive">Con mucho amor para ti</p>
+    <div class="video-wrapper">
+      <iframe
+        id="youtubeIframe"
+        src=""
+        title="Tu video especial"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <a class="fallback-video-link" id="videoExternalLink" href="https://youtu.be/9nC6NSqY4Ro?si=zx3kJp0AJDNrDjDj" target="_blank" rel="noopener noreferrer">
+      Abrir video en YouTube
+    </a>
+  </section>
+
+  <!-- MODAL DE AJUSTES -->
+  <div class="settings-modal" id="settingsModal">
+    <div class="settings-content">
+      <h3>Ajustes rápidos</h3>
+      <label for="videoInput">Link del video de YouTube:</label>
+      <input type="text" id="videoInput" placeholder="https://youtu.be/..." />
+
+      <label for="audioFileInput">Probar tu archivo .mp3 desde el dispositivo:</label>
+      <input type="file" id="audioFileInput" accept="audio/*" />
+
+      <div class="settings-actions">
+        <button class="icon-btn" id="closeSettingsBtn" type="button">Cerrar</button>
+        <button class="primary-btn" id="saveSettingsBtn" type="button" style="padding: 10px 20px; font-size: 0.9rem;">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <script>
+    const AUDIO_URL = "portada.mp3";
+    const VIDEO_URL = "https://youtu.be/9nC6NSqY4Ro?si=zx3kJp0AJDNrDjDj";
+    const CUT_LAST_SECONDS = 5.2;
+
+    const CORRECT_MSG = "súper bien mi amor";
+    const WRONG_MSG = "TE ODIO FEA 😭";
+
+    const QUESTIONS = [
+      {
+        question: "¿Qué fecha fue nuestro primer beso?",
+        correctIndex: 1,
+        options: [
+          "a) 9 de julio",
+          "b) 8 de junio",
+          "c) 9 de marzo",
+          "d) 12 de junio"
+        ]
+      },
+      {
+        question: "¿Cuál es mi apodo favorito (para mi)?",
+        correctIndex: 3,
+        options: [
+          "a) mi amor",
+          "b) mi vida",
+          "c) bebé",
+          "d) todos"
+        ]
+      },
+      {
+        question: "¿Cuántas mascotas vamos a tener de grandes?",
+        correctIndex: 2,
+        options: [
+          "a) 3 gatos y 1 perro",
+          "b) 2 perros y 0 gatos",
+          "c) 3 perros y 2 gatos",
+          "d) 1 perro y 1 gato"
+        ]
+      }
+    ];
+
+    function getYouTubeEmbedUrl(url) {
+      try {
+        const parsed = new URL(url);
+        let videoId = "";
+        if (parsed.hostname.includes("youtu.be")) {
+          videoId = parsed.pathname.replace("/", "");
+        } else if (parsed.searchParams.get("v")) {
+          videoId = parsed.searchParams.get("v");
+        } else if (parsed.pathname.includes("/embed/")) {
+          videoId = parsed.pathname.split("/embed/")[1];
+        }
+        return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0` : url;
+      } catch (e) {
+        return url;
+      }
+    }
+
+    const bgAudio = document.getElementById("bgAudio");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    let musicEnabled = true;
+    let isFadingOut = false;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    bgAudio.src = AUDIO_URL;
+    bgAudio.volume = 0.85;
+
+    bgAudio.addEventListener("timeupdate", () => {
+      if (!bgAudio.duration || isNaN(bgAudio.duration)) return;
+      const remaining = bgAudio.duration - bgAudio.currentTime;
+      if (remaining <= CUT_LAST_SECONDS) {
+        bgAudio.currentTime = 0;
+        if (musicEnabled && !isFadingOut) {
+          bgAudio.play().catch(() => {});
+        }
+      }
+    });
+
+    function startBackgroundMusic() {
+      if (!musicEnabled || isFadingOut) return;
+      bgAudio.play().then(() => {
+        musicToggleBtn.textContent = "🎵 Música: Activada";
+      }).catch(() => {});
+    }
+
+    function fadeOutMusic() {
+      isFadingOut = true;
+      const fadeInterval = setInterval(() => {
+        if (bgAudio.volume > 0.06) {
+          bgAudio.volume = Math.max(0, bgAudio.volume - 0.06);
+        } else {
+          bgAudio.pause();
+          clearInterval(fadeInterval);
+        }
+      }, 120);
+    }
+
+    // Sonido bien pedorro (grave, raspado y con flutter rápido)
+    function playPedoSound() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const duration = 0.95;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const flutter = ctx.createOscillator();
+        const flutterGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc1.type = "sawtooth";
+        osc2.type = "square";
+        osc1.frequency.setValueAtTime(98, now);
+        osc1.frequency.exponentialRampToValueAtTime(38, now + duration);
+
+        osc2.frequency.setValueAtTime(56, now);
+        osc2.frequency.exponentialRampToValueAtTime(26, now + duration);
+
+        flutter.type = "sawtooth";
+        flutter.frequency.setValueAtTime(32, now);
+        flutter.frequency.linearRampToValueAtTime(16, now + duration);
+        flutterGain.gain.setValueAtTime(42, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(390, now);
+        filter.frequency.exponentialRampToValueAtTime(110, now + duration);
+
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.65, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        flutter.connect(flutterGain);
+        flutterGain.connect(osc1.frequency);
+        flutterGain.connect(osc2.frequency);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        flutter.start(now);
+
+        osc1.stop(now + duration);
+        osc2.stop(now + duration);
+        flutter.stop(now + duration);
+      } catch (e) {}
+    }
+
+    // Sonido de llanto ("buaaa-buaaa-buaaaa")
+    function playLlantoSound() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const sobs = [
+          { start: 0.0, dur: 0.27, f1: 640, f2: 420 },
+          { start: 0.30, dur: 0.29, f1: 600, f2: 380 },
+          { start: 0.62, dur: 0.32, f1: 570, f2: 340 },
+          { start: 0.98, dur: 0.52, f1: 540, f2: 260 }
+        ];
+
+        sobs.forEach((sob) => {
+          const osc = ctx.createOscillator();
+          const vibrato = ctx.createOscillator();
+          const vibGain = ctx.createGain();
+          const gain = ctx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(sob.f1, now + sob.start);
+          osc.frequency.exponentialRampToValueAtTime(sob.f2, now + sob.start + sob.dur);
+
+          vibrato.type = "sine";
+          vibrato.frequency.setValueAtTime(12, now + sob.start);
+          vibGain.gain.setValueAtTime(20, now + sob.start);
+
+          gain.gain.setValueAtTime(0.001, now + sob.start);
+          gain.gain.linearRampToValueAtTime(0.36, now + sob.start + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + sob.start + sob.dur);
+
+          vibrato.connect(vibGain);
+          vibGain.connect(osc.frequency);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + sob.start);
+          vibrato.start(now + sob.start);
+          osc.stop(now + sob.start + sob.dur);
+          vibrato.stop(now + sob.start + sob.dur);
+        });
+      } catch (e) {}
+    }
+
+    const screenCover = document.getElementById("screen-cover");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenFinal = document.getElementById("screen-final");
+    const startBtn = document.getElementById("startBtn");
+    const stepLabel = document.getElementById("stepLabel");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+    const youtubeIframe = document.getElementById("youtubeIframe");
+    const videoExternalLink = document.getElementById("videoExternalLink");
+
+    let currentQuestionIndex = 0;
+    let activeVideoUrl = localStorage.getItem("custom_video_url") || VIDEO_URL;
+
+    function applyVideoUrl(url) {
+      activeVideoUrl = url;
+      videoExternalLink.href = url;
+      youtubeIframe.src = getYouTubeEmbedUrl(url);
+    }
+
+    applyVideoUrl(activeVideoUrl);
+
+    document.body.addEventListener("pointerdown", () => {
+      if (screenCover.classList.contains("active")) {
+        startBackgroundMusic();
+      }
+    }, { once: true });
+
+    startBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startBackgroundMusic();
+      showScreen(screenQuiz);
+      renderQuestion();
+    });
+
+    function showScreen(targetScreen) {
+      [screenCover, screenQuiz, screenFinal].forEach((s) => s.classList.remove("active"));
+      targetScreen.classList.add("active");
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQuestionIndex];
+      stepLabel.textContent = `Pregunta ${currentQuestionIndex + 1} de ${QUESTIONS.length}`;
+      questionText.textContent = q.question;
+      feedbackMsg.textContent = "";
+      optionsList.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = optText;
+
+        btn.addEventListener("click", () => {
+          const isCorrect = idx === q.correctIndex;
+          if (isCorrect) {
+            btn.classList.add("correct");
+            feedbackMsg.textContent = CORRECT_MSG;
+            playPedoSound();
+            Array.from(optionsList.children).forEach((b) => (b.disabled = true));
+
+            setTimeout(() => {
+              currentQuestionIndex++;
+              if (currentQuestionIndex < QUESTIONS.length) {
+                renderQuestion();
+              } else {
+                fadeOutMusic();
+                showScreen(screenFinal);
+              }
+            }, 1150);
+          } else {
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+            feedbackMsg.textContent = WRONG_MSG;
+            playLlantoSound();
+          }
+        });
+
+        optionsList.appendChild(btn);
+      });
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      musicEnabled = !musicEnabled;
+      if (musicEnabled) {
+        isFadingOut = false;
+        bgAudio.volume = 0.85;
+        startBackgroundMusic();
+        musicToggleBtn.textContent = "🎵 Música: Activada";
+      } else {
+        bgAudio.pause();
+        musicToggleBtn.textContent = "🔇 Música: Silenciada";
+      }
+    });
+
+    const settingsModal = document.getElementById("settingsModal");
+    const openSettingsBtn = document.getElementById("openSettingsBtn");
+    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+    const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+    const videoInput = document.getElementById("videoInput");
+    const audioFileInput = document.getElementById("audioFileInput");
+
+    openSettingsBtn.addEventListener("click", () => {
+      videoInput.value = activeVideoUrl;
+      settingsModal.classList.add("open");
+    });
+
+    closeSettingsBtn.addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+
+    audioFileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const objectUrl = URL.createObjectURL(file);
+        bgAudio.src = objectUrl;
+        bgAudio.currentTime = 0;
+        if (musicEnabled) startBackgroundMusic();
+      }
+    });
+
+    saveSettingsBtn.addEventListener("click", () => {
+      const newUrl = videoInput.value.trim();
+      if (newUrl) {
+        localStorage.setItem("custom_video_url", newUrl);
+        applyVideoUrl(newUrl);
+      }
+      settingsModal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
